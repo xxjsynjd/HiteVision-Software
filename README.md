@@ -1,77 +1,72 @@
-# 鸿合白板 HiteBoard Pro · 完整历史存档
+# 鸿合软件 · HiteVision Software
 
-这个仓库本身只有一个说明书。**真正的仓库（含 2 个 commit 的完整历史与全部文件）在 Release 附件里的 git bundle。**
+鸿合（HiteVision）原厂产物档案库。仓库名用的就是厂商自己的口径——官网栏目叫「鸿合软件下载」，产品叫「鸿合白板软件」，不是自造的概念。
 
-## 为什么不在仓库里直接放文件
+这个仓库装两块东西：
 
-原仓库的对象总量 **1.32 GiB**，其中 4 个对象超过 GitHub 单文件 100 MB 上限：
+| 板块 | 内容 | 入口 |
+|---|---|---|
+| **安装包档案** | 10 个原厂 Windows 安装包（交互教学、白板、配套工具、幼教），带 SHA256 与 PE 元数据 | [`software/`](software/) · [`manifest.json`](manifest.json) |
+| **HiteBoard Pro 完整历史** | 鸿合白板 HiteBoard Pro 的完整 git 历史（2 个 commit、22 个文件、681 MB），以 1.42 GB bundle 形式保存在 Release | [docs/HiteBoardPro-archive.md](docs/HiteBoardPro-archive.md) |
 
-| 文件 | 大小 |
-|---|---|
-| `558399 鸿合白板HiteBoardPro.zip`（首个 commit 里，后被解压） | 677.4 MB |
-| `HiteBoard Pro/HiteBoard Pro.exe` | 280.1 MB |
-| `Resource/Resource.exe` | 206.4 MB |
-| `Dictionary/Dictionary.exe` | 184.5 MB |
+## 安装包档案
 
-Git LFS 免费额度是 1 GB 存储，装不下 1.32 GiB，所以改用 git bundle 保持历史逐字节原样。
-
-## 恢复方法
-
-```sh
-# 1. 下载 Release 里的 HiteBoardPro-full-history.bundle（约 1.4 GB）
-# 2. 校验（可选）
-sha256sum HiteBoardPro-full-history.bundle
-# ee60ace73b40be0345b9e06c90f957d764bf8384034dd9b10970e35e29d4e4d7
-
-# 3. 校验完整性并克隆
-git bundle verify HiteBoardPro-full-history.bundle
-git clone HiteBoardPro-full-history.bundle HiteBoardPro
-cd HiteBoardPro
-git log --oneline
-```
-
-克隆出来的仓库和原始仓库完全一致，commit sha 不变：
+按产品线分四类，每个版本一个目录：
 
 ```
-fda706d 临时仓库   (2026-12-21 07:16:32 +0800)
-37913d1 临时仓库   (2026-12-21 06:56:31 +0800)
+software/
+├── 01-交互教学/
+│   ├── 鸿合π6/6.2.312/
+│   └── HongHe-Pi-Interactive/8.3.2/
+├── 02-白板/
+│   ├── HongHe-Whiteboard/1.0.1711.145/
+│   └── HiteTouchPro/8.3.3/
+├── 03-配套工具/
+│   ├── 投屏接收端/3.1.6/
+│   ├── 课堂评价/1.0.201/
+│   ├── 媒体中心/1.0.1/
+│   ├── 微课工具/8.3.0/
+│   └── 通用工具/8.3.3/
+└── 04-幼教/
+    └── 鸿合幼教软件/8.0.3/     ← 待补
 ```
 
-也可当作远端挂到已有仓库上：
+### 清单
 
-```sh
-git remote add archive /path/to/HiteBoardPro-full-history.bundle
-git fetch archive master
-```
+| 分类 | 产品 | 版本 | 大小 | SHA256（前16位）|
+|---|---|---|---|---|
+| 01-交互教学 | 鸿合π6 | 6.2.312 | 391.67 MB | `599e79c9dbbe4f14` |
+| 01-交互教学 | 鸿合π交互教学软件（PC端） | — | 1293.63 MB | `467364a74f483b9f` |
+| 02-白板 | 鸿合白板 | 1.0.1711.145 | 707.95 MB | `ea0e647c60a34574` |
+| 02-白板 | 鸿合白板软件（HiteTouchPro） | 8.3.3 | 294.12 MB | `b53e605915f59a33` |
+| 03-配套工具 | 鸿合投屏接收端 | — | 208.97 MB | `070df3c0d7bdb231` |
+| 03-配套工具 | 鸿合课堂评价 | 1.0.201 | 82.79 MB | `cd38cf349e972477` |
+| 03-配套工具 | 鸿合媒体中心 | 1.0.1 | 61.93 MB | `c9380e73a574f9f3` |
+| 03-配套工具 | 鸿合微课工具 | 8.3.0 | 57.42 MB | `95c34b06a3ea5583` |
+| 03-配套工具 | 鸿合通用工具（HiteTools） | 8.3.3 | 8.0 MB | `1654694aec48ff17` |
+| 04-幼教 | 鸿合幼教软件 | 8.0.3 | 783 MB | 待补 |
 
-## 文件清单（工作区，22 个文件 / 681 MB）
+安装包本身体积过大（单个最大 1.29 GB），不进 git 对象库，全部挂在 [Releases](../../releases) 里；本仓库只保存目录结构、说明和 `manifest.json`（含全量 SHA256、字节数、PE 产品名/版本/公司/machine）。
 
-```
-558399 鸿合白板HiteBoardPro/HiteBoardPro/
-├── HiteBoard Pro/HiteBoard Pro.exe          280.1 MB   主程序
-├── Resource/Resource.exe                    206.4 MB   资源组件
-├── Dictionary/Dictionary.exe                184.5 MB   词典组件
-├── autorun.exe / autorun.inf                 2.2 MB   光盘自启动
-├── AutoPlay/                                          自动播放素材
-│   ├── Audio/{Click1,High1}.ogg
-│   ├── Buttons/*.btn                    （6 个）
-│   ├── Images/new autorun jpg-new_*.jpg （2 张）
-│   └── autorun.cdd                            0.8 MB
-├── 投影机写码软件/{投影机写码软件V02.exe, hht.ini}
-└── 用户手册 ×4（交互式多功能 / 红外 / 电磁 / 光学影像）.pdf
-```
+### 核验
 
-## 关于这份存档的来龙去脉
+- 文件类型：全部 `PE32 executable (GUI) Intel 80386, for MS Windows`，`MZ` 头完整；
+- 版本信息：从 PE 资源段 `VS_VERSION_INFO` 直接读取，产品名与文件名互相印证（例如 `HitemcPresenterPro.exe` 的产品名其实是「鸿合媒体中心」）；
+- 字节数：与服务器 `Content-Range` 总长或手机源文件逐字节一致。
 
-- 原始仓库在手机上（`/sdcard/Download/BaiduNetdisk/`，remote 指向本仓库（原名 `one-time-responstry`，2026-12-21 改名 `HiteVision-Software`）），commit 名为"临时仓库"。
-- 手机上的对象库**本身是残缺的**：`Dictionary.exe` 与 `Resource.exe` 两个 blob 在 commit 时没写完（`.git/objects/pack/` 里留着 1.2 MB 的 `tmp_pack_duMZX6` 残骸）。
-- 修复方式：从手机工作区取回这两个文件，`git hash-object` 算出的 sha1 与缺失 blob 完全一致
-  （`9f2860c3…5980d` / `6eb9d7ac…19fb6`），用 `git hash-object -w` 写回对象库。
-  未改写任何 commit，sha 全部保持原样。
-- `git fsck --full` 现在零报错；`HiteBoard Pro.exe` 的 sha256 与手机端逐字节一致
-  （`8c403aa87c439fd05f417decdeb4a00e267f57a70205e967e551dff1c64a9c99`）。
+### 来源
 
-## 用途
+- 官方下载站 <https://pie.hitecloud.cn/pie>。它是前端 SPA，直链形如
+  `https://appmarket.hitecloud.cn/appMarket/package/<日期>/<32位hash>/<文件名>.exe`，
+  单连接限速约 1 MB/s，但限速是按连接算的，分段并行可以跑到 8 MB/s 以上。
+- 部分包来自手机本地留存件（同渠道历史下载），已与官网版本号交叉核对。
 
-逆向研究样本：鸿合（HiteBoard）交互式电子白板的完整安装目录，用于分析其课件格式与放映行为。
-本存档仅作技术研究留存，软件著作权归原厂所有。
+## 已知缺项
+
+| 产品 | 版本 | 大小 | 说明 |
+|---|---|---|---|
+| 鸿合幼教软件 | 8.0.3 | 783 MB | 官网下载按钮由 JS 动态生成，直链未取到，待补 |
+
+## 许可
+
+本仓库仅做原厂安装包的归档与哈希留存，不修改、不反编译、不再分发修改版。所有软件著作权归鸿合科技（HiteVision）所有，仅供技术研究与兼容性验证使用。

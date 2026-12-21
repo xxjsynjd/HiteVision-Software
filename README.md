@@ -63,7 +63,7 @@ git fetch archive master
 
 ## 关于这份存档的来龙去脉
 
-- 原始仓库在手机上（`/sdcard/Download/BaiduNetdisk/`，remote 指向 `one-time-responstry`），commit 名为"临时仓库"。
+- 原始仓库在手机上（`/sdcard/Download/BaiduNetdisk/`，remote 指向本仓库（原名 `one-time-responstry`，2026-12-21 改名 `HiteVision-Software`）），commit 名为"临时仓库"。
 - 手机上的对象库**本身是残缺的**：`Dictionary.exe` 与 `Resource.exe` 两个 blob 在 commit 时没写完（`.git/objects/pack/` 里留着 1.2 MB 的 `tmp_pack_duMZX6` 残骸）。
 - 修复方式：从手机工作区取回这两个文件，`git hash-object` 算出的 sha1 与缺失 blob 完全一致
   （`9f2860c3…5980d` / `6eb9d7ac…19fb6`），用 `git hash-object -w` 写回对象库。

@@ -48,6 +48,22 @@ software/
 
 安装包本身体积过大（单个最大 1.29 GB），不进 git 对象库，全部挂在 [Releases](../../releases) 里；本仓库只保存目录结构、说明和 `manifest.json`（含全量 SHA256、字节数、PE 产品名/版本/公司/machine）。
 
+### Release 资产名对照
+
+GitHub 会把非 ASCII 资产名转成下划线，所以下载链接里的文件名和产品不是一一对应，按下表认：
+
+| 下载文件名 | 产品 | 版本 |
+|---|---|---|
+| `HitePai6_windows_6.2.312.20260312.exe` | 鸿合π6 | 6.2.312 |
+| `HongHe-Pi-Interactive_8.3.2.exe` | 鸿合π交互教学软件 | 8.3.2 |
+| `HongHe-Whiteboard_1.0.1711.145.exe` | 鸿合白板 | 1.0.1711.145 |
+| `HiteTouchPro_8.3.3.exe` | 鸿合白板软件 | 8.3.3 |
+| `HongHe-Cast-Receiver_3.1.6.exe` | 鸿合投屏接收端 | 3.1.6 |
+| `ClassEvaluationPro.exe` | 鸿合课堂评价 | 1.0.201 |
+| `HitemcPresenterPro.exe` | 鸿合媒体中心 | 1.0.1 |
+| `HongHe-MicroLesson_8.3.0.exe` | 鸿合微课工具 | 8.3.0 |
+| `HiteTools.exe` | 鸿合通用工具 | 8.3.3 |
+
 ### 核验
 
 - 文件类型：全部 `PE32 executable (GUI) Intel 80386, for MS Windows`，`MZ` 头完整；

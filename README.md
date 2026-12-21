@@ -44,7 +44,7 @@ software/
 | 03-配套工具 | 鸿合媒体中心 | 1.0.1 | 61.93 MB | `c9380e73a574f9f3` |
 | 03-配套工具 | 鸿合微课工具 | 8.3.0 | 57.42 MB | `95c34b06a3ea5583` |
 | 03-配套工具 | 鸿合通用工具（HiteTools） | 8.3.3 | 8.0 MB | `1654694aec48ff17` |
-| 04-幼教 | 鸿合幼教软件 | 8.0.3 | 783 MB | 待补 |
+| 04-幼教 | 鸿合幼教软件（光盘整包，RAR5） | 8.0.3 | 783 MB | `b1d1fe02d47fa2d9` |
 
 安装包本身体积过大（单个最大 1.29 GB），不进 git 对象库，全部挂在 [Releases](../../releases) 里；本仓库只保存目录结构、说明和 `manifest.json`（含全量 SHA256、字节数、PE 产品名/版本/公司/machine）。
 
@@ -63,6 +63,7 @@ GitHub 会把非 ASCII 资产名转成下划线，所以下载链接里的文件
 | `HitemcPresenterPro.exe` | 鸿合媒体中心 | 1.0.1 |
 | `HongHe-MicroLesson_8.3.0.exe` | 鸿合微课工具 | 8.3.0 |
 | `HiteTools.exe` | 鸿合通用工具 | 8.3.3 |
+| `HitePreschool_8.0.3.rar` | 鸿合幼教软件光盘整包 | 8.0.3 |
 
 ### 核验
 
@@ -77,11 +78,24 @@ GitHub 会把非 ASCII 资产名转成下划线，所以下载链接里的文件
   单连接限速约 1 MB/s，但限速是按连接算的，分段并行可以跑到 8 MB/s 以上。
 - 部分包来自手机本地留存件（同渠道历史下载），已与官网版本号交叉核对。
 
-## 已知缺项
+## 幼教光盘包说明
 
-| 产品 | 版本 | 大小 | 说明 |
+官网只提供整张光盘的 RAR（`HitePreschool.rar`，820,997,367 字节），里面是 `autorun` + `AutoPlay/` 素材 + `HiteMain/` 十个安装组件，结构与白板 HiteBoard Pro 光盘完全一致：
+
+| 组件 | 产品 | 版本 | 大小 |
 |---|---|---|---|
-| 鸿合幼教软件 | 8.0.3 | 783 MB | 官网下载按钮由 JS 动态生成，直链未取到，待补 |
+| `HitePreschool.exe` | 幼教主程序 | 8.0.3 | 78.9 MB |
+| `HHTPIE.exe` | 幼教软件 PC 端 | 8.0.3 | 16.3 MB |
+| `HiteTouchPro.exe` | 鸿合白板软件 | 8.3.2 | 265.9 MB |
+| `HiteCamera.exe` | 鸿合视频展台 | 8.3.2 | 106.4 MB |
+| `ClassEvaluationPro.exe` | 鸿合课堂评价 | 1.0.2 | 88.9 MB |
+| `HitePPTHelper.exe` | 鸿合演示助手 | 8.3.2 | 87.7 MB |
+| `HiteBridge.exe` | 鸿合多屏互动 | 8.3.2 | 81.5 MB |
+| `HiteCenter.exe` | 鸿合消息中心 | 8.3.2 | 12.3 MB |
+| `HiteCommon.exe` | 公共组件 | 1.0.0 | 9.0 MB |
+| `HiteDriver.exe` | 鸿合驱动 | 20.06.03 | 21.9 MB |
+
+**已知瑕疵**：光盘内 `AutoPlay/Images/Autorun.png`（23,462 字节）数据残缺，`unar` 解压报 `Attempted to read more data than was available`，无法解出。它是自动播放界面背景图，不参与安装。原始 RAR 已完整留存。
 
 ## 许可
 
